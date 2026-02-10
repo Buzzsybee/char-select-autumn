@@ -9,6 +9,7 @@ if not _G.charSelectExists then
 end
 
 local E_MODEL_AUTUMN = smlua_model_util_get_id("autumn_geo")
+local E_ALT_TANOOKI = smlua_model_util_get_id("tanooki_autumn_geo")
 local TEX_ICON_AUTUMN = get_texture_info("autumn_icon")
 local AUTUMN_GRAFFITI = get_texture_info("autumn_graffiti")
 
@@ -22,11 +23,27 @@ local PALETTE_AUTUMN = {
     [CAP]    = "232323",
 	[EMBLEM] = "FF7200"
 }
+
+local PALETTE_TANOOKI_A = {
+    [PANTS]  = "FF7200",
+    [SHIRT]  = "B53814",
+    [GLOVES] = "FFFFFF",
+    [SHOES]  = "2D2D2D",
+    [HAIR]   = "8B1400",
+    [SKIN]   = "FFD8C9",
+    [CAP]    = "232323",
+	[EMBLEM] = "FF7200"
+}
 _G.charSelect.character_add_palette_preset(E_MODEL_AUTUMN, PALETTE_AUTUMN)
+_G.charSelect.character_add_palette_preset(E_ALT_TANOOKI, PALETTE_TANOOKI_A)
 
 anims = {
-    [charSelect.CS_ANIM_MENU] = 'AUTUMN_MENU'
+	[charSelect.CS_ANIM_MENU] = 'AUTUMN_MENU'
+}
+anims_t = {
+	[charSelect.CS_ANIM_MENU] = 'AUTUMN_MENU_T'
 } 
+
 eyes = {
     [charSelect.CS_ANIM_MENU] = MARIO_EYES_LOOK_LEFT
 }
@@ -90,9 +107,24 @@ CHAR_AUTUMN = _G.charSelect.character_add(
     CT_TOAD,           -- Override Character
     TEX_ICON_AUTUMN, -- Life Icon
     1,                  -- Camera Scale
-    0                   -- Vertical Offset
+    0                  -- Vertical Offset
+)
+
+ALT_TANOOKI = charSelect.character_add_costume(
+	CHAR_AUTUMN,
+	"Autumn(Tanooki)",
+	"Real cute aint she?",
+	"Honi",
+	"FF7200",
+	E_ALT_TANOOKI,
+	CT_TOAD,
+	TEX_ICON_AUTUMN,
+	1
 )
 
 charSelect.character_add_graffiti(CHAR_AUTUMN, AUTUMN_GRAFFITI)
 if anims then charSelect.character_add_animations(E_MODEL_AUTUMN, anims, eyes) end
 if voices then charSelect.character_add_voice(E_MODEL_AUTUMN, voices) end
+
+if anims_t then charSelect.character_add_animations(E_ALT_TANOOKI, anims_t, eyes) end
+if voices then charSelect.character_add_voice(E_ALT_TANOOKI, voices) end
