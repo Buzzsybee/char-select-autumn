@@ -25,7 +25,12 @@ local PALETTE_AUTUMN = {
 
 _G.charSelect.character_add_palette_preset(E_MODEL_AUTUMN, PALETTE_AUTUMN)
 
-anims = {} 
+anims = {
+    [charSelect.CS_ANIM_MENU] = 'AUTUMN_MENU'
+} 
+eyes = {
+    [charSelect.CS_ANIM_MENU] = MARIO_EYES_LOOK_LEFT
+}
 
 CHAR_AUTUMN = _G.charSelect.character_add(
     "Autumn", -- Character Name
@@ -40,4 +45,4 @@ CHAR_AUTUMN = _G.charSelect.character_add(
 )
 
 charSelect.character_add_graffiti(CHAR_AUTUMN, AUTUMN_GRAFFITI)
-if anims then charSelect.character_add_animations(E_MODEL_AUTUMN, anims) end
+if anims then charSelect.character_add_animations(E_MODEL_AUTUMN, anims, eyes) end
